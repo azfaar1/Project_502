@@ -1,20 +1,28 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { GameScreen } from './src/screens/GameScreen';
+import { HistoryScreen } from './src/screens/HistoryScreen';
+import { HomeScreen } from './src/screens/HomeScreen';
+
+type Screen = 'home' | 'game' | 'history';
 
 export default function App() {
+  const [screen, setScreen] = useState<Screen>('home');
+  const [opponents, setOpponents] = useState(3);
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <StatusBar style="dark" />
+      {screen === 'home' && (
+        <HomeScreen
+          opponents={opponents}
+          setOpponents={setOpponents}
+          onPlay={() => setScreen('game')}
+          onHistory={() => setScreen('history')}
+        />
+      )}
+      {screen === 'game' && <GameScreen opponents={opponents} onHome={() => setScreen('home')} />}
+      {screen === 'history' && <HistoryScreen onBack={() => setScreen('home')} />}
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
