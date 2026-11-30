@@ -33,7 +33,9 @@ function gameReducer(state: GameState, act: Act): GameState {
 
 const BOT_NAMES = ['Ava', 'Ben', 'Cleo'];
 /** How long the final card of a round stays visible before the results appear. */
-const SUMMARY_DELAY = 1800;
+const SUMMARY_DELAY = Number(process.env.EXPO_PUBLIC_SUMMARY_DELAY ?? 1800);
+/** Pause before a bot plays (milliseconds). */
+const BOT_DELAY = Number(process.env.EXPO_PUBLIC_BOT_DELAY ?? 950);
 
 interface Props {
   opponents: number;
